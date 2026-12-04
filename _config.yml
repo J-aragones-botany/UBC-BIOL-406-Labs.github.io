@@ -1,0 +1,19 @@
+title: "BIOL 406: Plant Ecology I Labs"
+description: "Lab website for BIOL 406: Plant Ecology I at UBC"
+repository: J-aragones-botany/UBC-BIOL-406-Labs.github.io
+
+# Build settings
+markdown: kramdown
+
+# Site settings
+url: "https://j-aragones-botany.github.io/UBC-BIOL-406-Labs.github.io"
+baseurl: "/UBC-BIOL-406-Labs.github.io"
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+
