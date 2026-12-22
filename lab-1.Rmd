@@ -1,0 +1,50 @@
+---
+title: "Labs using R: <em>UBC Edition</em> <br>Lab 1. Plant Sampling Methods"
+author: ""
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float:
+      collapsed: false
+---
+
+<br>
+
+# Learning outcomes
+
+- Collect different types of ecological data
+- Connect random sampling methods to experimental goals, identify which are appropriate to each goal.
+- Appreciate the difficulty and complexity of collecting these data, document confounding factors
+
+<br>
+
+------------------------------------------------------------------------
+
+# Pre-class Activities
+- Read Pages 1-16: [Krebs Chapter 4](https://www.zoology.ubc.ca/~krebs/downloads/krebs_chapter_04_2017.pdf) 
+- Read Field Lab Manual: (On Canvas) 
+- Field Lab Pre-Quiz (Canvas) 
+
+<br>
+
+------------------------------------------------------------------------
+
+<br>
+
+# In-class Activities
+
+- This section will cover the in-class activities for lab 1, and explain expectations/locations for the students. 
+
+<br>
+
+------------------------------------------------------------------------
+
+<br>
+
+# Post-class Activities
+
+*Complete the post-lab assignment on Canvas.*
+
+- Submit a .csv file containing your collected data in the post-lab assignment on Canvas.
+- Submit three questions related to your observations during the field lab exercise.

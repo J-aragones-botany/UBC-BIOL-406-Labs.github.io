@@ -1,0 +1,313 @@
+:root {
+  --nav: #2c3e50;
+  --nav-dark: #001b34;
+  --title: #b44a0b;
+  --heading: #bd6133;
+  --link: #0055a4;
+  --text: #333333;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  padding-top: 68px;
+  padding-bottom: 40px;
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  background: #fff;
+}
+
+.navbar-default {
+  background-color: var(--nav);
+  border: 0;
+  min-height: 60px;
+}
+
+.navbar-default .navbar-brand,
+.navbar-default .navbar-nav > li > a {
+  color: #fff;
+}
+
+.navbar-default .navbar-brand { padding-top: 20px; font-size: 16px; }
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus,
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus { color: #f2c94c; }
+
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  color: #fff;
+  background-color: var(--nav-dark);
+}
+
+.navbar-toggle { margin-top: 13px; border-color: transparent; }
+.navbar-default .navbar-toggle .icon-bar { background-color: #fff; }
+
+.site-header-image {
+  display: block;
+  max-width: 940px;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 auto 18px;
+  background: #fff;
+}
+
+.main-container {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  margin-top: 20px;
+}
+
+h1.title,
+main h1:first-child {
+  color: var(--title);
+  font-size: 38px;
+  margin: 0 0 20px;
+}
+
+h2 { color: var(--heading); font-size: 32px; }
+h3 { color: #2c3e50; font-size: 28px; }
+
+hr {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 20px 0;
+}
+
+p { margin: 0 0 10px; }
+
+a { color: var(--link); font-weight: 400; }
+a:hover, a:focus { color: #002145; text-decoration: underline; }
+
+code {
+  color: inherit;
+  background-color: rgba(0, 0, 0, 0.04);
+  padding: 2px 6px;
+}
+
+table { width: 100%; margin: 15px 0 20px; }
+table th, table td { padding: 8px; border: 1px solid #ddd; }
+table th { background: #f5f5f5; }
+
+.lab-list { display: block; }
+.lab-card { padding: 0; border: 0; box-shadow: none; margin-bottom: 18px; }
+.lab-card h3 { margin-top: 18px; }
+.lab-card p { color: var(--text); }
+.lab-card a { background: none; color: var(--link); padding: 0; }
+
+.version-note { font-size: 0.85em; color: #666; margin-top: 2em; }
+
+.site-footer {
+  max-width: 940px;
+  margin: 30px auto 0;
+  padding: 20px 15px 0;
+  border-top: 1px solid #eee;
+  color: #777;
+  font-size: 0.85em;
+}
+
+.lab-dropdown {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 20px;
+}
+
+.lab-dropdown > button {
+  background: #2c3e50;
+  color: #fff;
+  border: 0;
+  padding: 9px 14px;
+  border-radius: 4px;
+}
+
+.lab-dropdown-menu {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  min-width: 300px;
+  margin: 4px 0 0;
+  padding: 5px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+}
+
+.lab-dropdown.open .lab-dropdown-menu { display: block; }
+.lab-dropdown-menu a { display: block; padding: 8px 15px; }
+
+.lab-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 940px;
+  align-items: start;
+}
+
+.lab-sidebar {
+  position: sticky;
+  top: 78px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  padding: 0;
+}
+
+.lab-sidebar h3 {
+  margin: 0;
+  padding: 10px 12px;
+  background: #dca03d;
+  color: #fff;
+  border-radius: 3px 3px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lab-sidebar h4 {
+  margin: 10px 12px 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lab-sidebar ul {
+  padding: 0 12px 10px;
+}
+
+.lab-sidebar li {
+  font-size: 13px;
+  padding: 2px 0;
+}
+
+.lab-sidebar a {
+  display: inline;
+  padding: 2px 0;
+}
+
+.lab-sidebar a.active {
+  background: transparent;
+  color: #002145;
+}
+
+.lab-content { min-width: 0; }
+.lab-content h1.title {
+  margin-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ddd;
+}
+.lab-content h2 {
+  margin-top: 28px;
+  font-size: 30px;
+}
+.lab-content h3 {
+  font-size: 24px;
+}
+
+.lab-meta { color: #777; font-size: 0.9em; }
+
+.lab-overview-list { display: grid; gap: 8px; }
+.lab-overview-list a {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1030;
+}
+
+.navbar > .container {
+  max-width: 940px;
+  margin: 0 auto;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 60px !important;
+}
+
+.navbar-brand {
+  display: inline-block;
+  height: 60px;
+  padding: 20px 15px 20px 0;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.navbar-nav {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  margin: 0 0 0 20px !important;
+  list-style: none;
+  padding: 0;
+}
+
+.navbar-nav > li {
+  display: block !important;
+}
+
+.navbar-nav > li > a {
+  display: block !important;
+  white-space: nowrap;
+}
+
+.navbar-nav .dropdown-menu {
+  display: none;
+  position: absolute;
+  list-style: none;
+  min-width: 260px;
+  margin: 0;
+  padding: 5px 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  top: 60px;
+}
+
+.navbar-nav .dropdown.open .dropdown-menu { display: block; }
+.navbar-nav .dropdown-menu li a { display: block; padding: 8px 15px; }
+
+.navbar-header { display: flex; align-items: center; }
+.navbar-toggle { display: none; }
+
+.container-fluid { width: 100%; }
+
+.navbar-collapse { display: block !important; }
+@media (min-width: 768px) {
+  .navbar-collapse { display: block !important; }
+}
+
+@media (max-width: 767px) {
+  body { padding-top: 58px; }
+  .navbar-default .navbar-brand { padding-top: 18px; }
+  .site-header-image { height: 160px; }
+  h1.title, main h1:first-child { font-size: 32px; }
+  .lab-layout { display: block; }
+  .lab-sidebar {
+    position: static;
+    border-right: 0;
+    border-bottom: 1px solid #eee;
+    padding: 0 0 15px;
+    margin-bottom: 20px;
+  }
+  .lab-dropdown-menu { min-width: 280px; }
+  .navbar > .container { display: block; }
+  .navbar-nav { display: block; margin: 0; }
+  .navbar-nav > li > a { padding: 12px 15px; }
+  .navbar-brand { height: auto; }
+}

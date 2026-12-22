@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} - BIOL 406: Plant Ecology I Labs</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#site-navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">
+        <em style="color: #f2c94c;">The Analysis of Biological Data</em> <span style="color: #e67e22;">by Whitlock and Schluter</span>
+      </a>
+    </div>
+    <div id="site-navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li><a href="index.html">About these labs</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Available resources <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+          </ul>
+        </li>
+        <li class="dropdown" id="top-lab-dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Labs <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="lab-1.html">1. Plant Sampling Methods</a></li>
+            <li><a href="lab-2.html">2. Plant Morphology</a></li>
+            <li><a href="lab-3.html">3. Photosynthesis</a></li>
+            <li><a href="lab-4.html">4. Plant Water Relations</a></li>
+            <li><a href="lab-5.html">5. Soil and Nutrition</a></li>
+            <li><a href="lab-6.html">6. Plant Competition</a></li>
+            <li><a href="lab-7.html">7. Community Analysis</a></li>
+            <li><a href="lab-8.html">8. Ecosystem Productivity</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <div class="container-fluid">
+    <img class="site-header-image" src="{{ '/assets/beetles-only.jpg' | relative_url }}" alt="">
+    <main class="main-container">
+      {{ content }}
+    </main>
+    <footer class="site-footer">
+      <p>BIOL 406: Plant Ecology I, University of British Columbia</p>
+    </footer>
+  </div>
+</body>
+</html>

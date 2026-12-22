@@ -1,0 +1,51 @@
+---
+title: "Labs using R: <em>UBC Edition</em> <br>Lab 2. Plant Morphology & Adaptation"
+author: ""
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float:
+      collapsed: false
+---
+
+<br>
+
+# Learning outcomes
+
+- Collect different types of ecological data
+- Connect random sampling methods to experimental goals, identify which are appropriate to each goal.
+- Appreciate the difficulty and complexity of collecting these data, document confounding factors
+
+<br>
+
+------------------------------------------------------------------------
+
+# Pre-class Activities
+- Ensure Lab 0 is completed, and submitted on Canvas 
+- Complete Pre-reading: 
+- Complete the Pre-lab assignment on Canvas
+- Field Lab Pre-Quiz (Canvas) 
+
+<br>
+
+------------------------------------------------------------------------
+
+<br>
+
+# In-class Activities
+
+**Overview**
+
+<br>
+
+------------------------------------------------------------------------
+
+<br>
+
+# Post-class Activities
+
+*Complete the post-lab assignment on Canvas.*
+
+- Submit a .csv file (If you are unclear on this refer here: ) containing your collected data in the post-lab assignment on Canvas.
+- Submit three questions related to your observations during the field lab exercise.

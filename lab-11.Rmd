@@ -1,0 +1,39 @@
+---
+title: "Labs using R: <em>UBC Edition</em> <br>Lab 11. Lab 11"
+author: ""
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float:
+      collapsed: false
+---
+
+<br>
+
+# Learning outcomes
+
+
+<br>
+
+------------------------------------------------------------------------
+
+# Pre-class Activities
+
+
+<br>
+
+------------------------------------------------------------------------
+
+<br>
+
+# In-class Activities
+
+
+<br>
+
+------------------------------------------------------------------------
+
+<br>
+
+# Post-class Activities

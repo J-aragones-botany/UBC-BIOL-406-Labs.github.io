@@ -1,0 +1,35 @@
+---
+title: "Labs using R: <em>UBC Edition</em> <br>Lab 0. Getting Started"
+author: ""
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float:
+      collapsed: false
+---
+
+<br>
+
+# Learning outcomes
+
+- Set up R and RStudio 
+- Complete the pre-lab checklist
+- Complete the Field Lab Questionnaire **(Mandatory for participation in the field lab!)**
+- Set up Zotero for reference management
+
+<br>
+
+------------------------------------------------------------------------
+
+<br> 
+
+# Overview: 
+
+This lab will describe the expectations for BIOL 406 Labs, and ensure students have completed the necessary setup and pre-lab requirements.
+
+# Post-class activities: 
+- Ensure R and RStudio are correctly set up.
+- Complete the pre-lab checklist.
+- Zotero setup for reference management
+- Submit the Field Lab Questionnaire on Canvas.

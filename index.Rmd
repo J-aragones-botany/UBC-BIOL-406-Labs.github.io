@@ -1,0 +1,52 @@
+---
+title: "BIOL 406: <em>Plant Ecology I Labs</em>"
+author: ""
+---
+
+------------------------------------------------------------------------
+
+These lab materials support **BIOL 406: Plant Ecology I** at the University of British Columbia. They introduce field and laboratory methods used to study plant structure, function, populations, communities, and ecosystems.
+
+The exercises are intended to facilitate active, hands-on learning. Some activities may require working with a group, while others will involve individual observation, data collection, and statistical analysis.
+
+Before beginning the labs, review the [course schedule](schedule.html) and [resources](resources.html) needed for each exercise.
+
+<br>
+
+## Labs by topic
+
+[0. Getting Started](lab-0.html)
+
+[1. Field Lab](lab-1.html)
+
+[2. R Lab 1: Exploring, Cleaning and Visualizing Data](lab-2.html)
+
+[3. R Lab 2: Using R to Test Ecological Hypotheses](lab-3.html)
+
+[4. R Lab 3: Communicating and Interpreting Results](lab-4.html)
+
+[5. Capstone Brainstorming](lab-5.html)
+
+[6. Reading Week (Data collection)](lab-6.html)
+
+[7. Introduction Writing (Data collection cont.)](lab-7.html)
+
+[8. Data Analysis Workshop](lab-8.html)
+
+[9. Documenting Methods](lab-9.html)
+
+[10. Discussion Writing](lab-10.html)
+
+[11. Presentation guidelines and submission expectations](lab-11.html)
+
+[12. Final week](lab-12.html)
+
+[13. Open Feedback](lab-13.html)
+
+[Resources and data sources](resources.html)
+
+<hr>
+
+Students may also consult the [course schedule](schedule.html) for dates, deadlines, and lab locations. 
+
+**These dates may be subject to change, so students should regularly check the Canvas site for the most up-to-date information.**

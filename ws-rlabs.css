@@ -1,0 +1,182 @@
+/* Fresh Greens Palette:
+ * Deep Forest Green: #386641
+ * Medium Leaf Green: #6a994e
+ * Fresh Lime Green:  #a7c957
+ * Warm Cream:        #f2e8cf
+ * Terracotta Red:    #bc4749
+ */
+
+/* Navbar */
+.navbar-default {
+  background-color: #386641;
+  border-color: #2b4f32;
+}
+
+.navbar-default .navbar-brand {
+  color: #f2e8cf;
+  font-size: 16px;
+}
+
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus {
+  color: #a7c957;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: #ffffff;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+  color: #a7c957;
+  background-color: transparent;
+}
+
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus,
+.navbar-default .navbar-nav > .open > a,
+.navbar-default .navbar-nav > .open > a:hover,
+.navbar-default .navbar-nav > .open > a:focus {
+  color: #ffffff;
+  background-color: #2b4f32;
+}
+
+.navbar-default .dropdown-menu {
+  background-color: #ffffff;
+  border-color: #d8cfa8;
+}
+
+.navbar-default .dropdown-menu > li > a {
+  color: #333333;
+}
+
+.navbar-default .dropdown-menu > li > a:hover,
+.navbar-default .dropdown-menu > li > a:focus {
+  color: #386641;
+  background-color: #f2e8cf;
+}
+
+.navbar-default .navbar-toggle {
+  border-color: #a7c957;
+}
+
+.navbar-default .navbar-toggle:hover,
+.navbar-default .navbar-toggle:focus {
+  background-color: #2b4f32;
+}
+
+/* Headings */
+h1 {
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 32px;
+  color: #386641;
+}
+
+h3 {
+  font-size: 28px;
+  color: #6a994e;
+}
+
+/* Preserve terracotta red page title look */
+.title,
+h1.title {
+  color: #bc4749;
+  text-decoration: initial;
+  font-weight: 400;
+}
+
+/* Table of Contents */
+.tocify-header {
+  font-weight: 500;
+}
+
+.list-group-item.active,
+.list-group-item.active:hover,
+.list-group-item.active:focus {
+  background-color: #6a994e;
+  border-color: #6a994e;
+  color: #ffffff;
+}
+
+/* Link colors */
+a {
+  color: #386641;
+  font-weight: 400;
+}
+
+a:hover,
+a:focus {
+  color: #bc4749;
+  text-decoration: underline;
+}
+
+/* Main typography */
+body {
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #333333;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+
+/* Subtle warm cream accents for tables and code */
+table th {
+  background-color: #f2e8cf;
+  color: #386641;
+}
+
+pre {
+  border-left: 3px solid #6a994e;
+}
+
+/* TOC sizing */
+#TOC {
+  font-size: 13px;
+  border-color: #d8cfa8;
+}
+
+#TOC .tocify-header > .tocify-item {
+  font-size: 13px;
+  padding-left: 4px;
+  font-weight: 700;
+}
+
+#TOC .tocify-subheader > .tocify-item {
+  font-size: 12px;
+  padding-left: 8px;
+  font-weight: 400;
+}
+
+#TOC .tocify-subheader .tocify-subheader > .tocify-item {
+  font-size: 11px;
+  padding-left: 16px;
+  font-weight: 400;
+}
+
+#TOC .tocify-item {
+  padding: 5px 12px;
+  line-height: 1.2;
+}
+
+#TOC .list-group-item {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.version-note {
+  font-size: 0.85em;
+  color: #666666;
+  margin-top: 2em;
+}

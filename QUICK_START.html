@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Quick Start Guide</title>
+
+<script src="site_libs/header-attrs-2.29/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+
+
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    background-color: #ffffff;
+    color: #a0a0a0;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #a0a0a0;  padding-left: 4px; }
+div.sourceCode
+  { color: #1f1c1b; background-color: #ffffff; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span { color: #1f1c1b; } /* Normal */
+code span.al { color: #bf0303; background-color: #f7e6e6; font-weight: bold; } /* Alert */
+code span.an { color: #ca60ca; } /* Annotation */
+code span.at { color: #0057ae; } /* Attribute */
+code span.bn { color: #b08000; } /* BaseN */
+code span.bu { color: #644a9b; font-weight: bold; } /* BuiltIn */
+code span.cf { color: #1f1c1b; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #924c9d; } /* Char */
+code span.cn { color: #aa5500; } /* Constant */
+code span.co { color: #898887; } /* Comment */
+code span.cv { color: #0095ff; } /* CommentVar */
+code span.do { color: #607880; } /* Documentation */
+code span.dt { color: #0057ae; } /* DataType */
+code span.dv { color: #b08000; } /* DecVal */
+code span.er { color: #bf0303; text-decoration: underline; } /* Error */
+code span.ex { color: #0095ff; font-weight: bold; } /* Extension */
+code span.fl { color: #b08000; } /* Float */
+code span.fu { color: #644a9b; } /* Function */
+code span.im { color: #ff5500; } /* Import */
+code span.in { color: #b08000; } /* Information */
+code span.kw { color: #1f1c1b; font-weight: bold; } /* Keyword */
+code span.op { color: #1f1c1b; } /* Operator */
+code span.ot { color: #006e28; } /* Other */
+code span.pp { color: #006e28; } /* Preprocessor */
+code span.re { color: #0057ae; background-color: #e0e9f8; } /* RegionMarker */
+code span.sc { color: #3daee9; } /* SpecialChar */
+code span.ss { color: #ff5500; } /* SpecialString */
+code span.st { color: #bf0303; } /* String */
+code span.va { color: #0057ae; } /* Variable */
+code span.vs { color: #bf0303; } /* VerbatimString */
+code span.wa { color: #bf0303; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<link rel="stylesheet" href="ws-rlabs.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html"><em> BIOL 406 Plant Ecology I Labs </em></a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Lab Syllabus</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Additional Resources
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="resources.html">Resources</a>
+    </li>
+    <li>
+      <a href="schedule.html">Schedule</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Labs
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="lab-0.html">0. Getting Started</a>
+    </li>
+    <li>
+      <a href="lab-1.html">1. Field Lab</a>
+    </li>
+    <li>
+      <a href="lab-2.html">2. R Lab 1: Exploring, Cleaning and Visualizing Data</a>
+    </li>
+    <li>
+      <a href="lab-3.html">3. R Lab 2: Using R to Test Ecological Hypotheses</a>
+    </li>
+    <li>
+      <a href="lab-4.html">4. R Lab 3: Communicating and Interpreting Results</a>
+    </li>
+    <li>
+      <a href="lab-5.html">5. Capstone Brainstorming</a>
+    </li>
+    <li>
+      <a href="lab-6.html">6. Reading Week (Data collection)</a>
+    </li>
+    <li>
+      <a href="lab-7.html">7. Introduction Writing (Data collection cont.)</a>
+    </li>
+    <li>
+      <a href="lab-8.html">8. Data Analysis Workshop</a>
+    </li>
+    <li>
+      <a href="lab-9.html">9. Documenting Methods</a>
+    </li>
+    <li>
+      <a href="lab-10.html">10. Discussion Writing</a>
+    </li>
+    <li>
+      <a href="lab-11.html">11. Presentation guidelines and submission expectations</a>
+    </li>
+    <li>
+      <a href="lab-12.html">12. Final week</a>
+    </li>
+    <li>
+      <a href="lab-13.html">13. Open Feedback</a>
+    </li>
+    <li>
+      <a href="lab-14.html">14. Lecture Presentations</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+<img src="beetles-only.jpg">
+<script>
+  $('.navbar-brand').attr('href','index.html')
+</script>
+
+<style>
+.copy-code-button {
+  float: right;
+  font-size: 11px;
+  line-height: 1;
+  padding: 1px 5px;
+  margin: 0;
+  margin-top: 2px;
+  margin-right: 2px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("pre").forEach(function(pre) {
+    var codeBlock = pre.querySelector("code");
+    if (!codeBlock) return;
+
+    var codeText = codeBlock.innerText.trim();
+
+    // Skip printed R output blocks, which usually begin with ##
+    if (codeText.startsWith("##")) return;
+
+    var button = document.createElement("button");
+    button.textContent = "Copy";
+    button.className = "copy-code-button";
+
+    button.addEventListener("click", function() {
+      navigator.clipboard.writeText(codeBlock.innerText).then(function() {
+        button.textContent = "Copied!";
+        setTimeout(function() {
+          button.textContent = "Copy";
+        }, 1500);
+      });
+    });
+
+    pre.insertBefore(button, codeBlock);
+  });
+});
+</script>
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Quick Start Guide</h1>
+
+</div>
+
+
+<div id="quick-start-guide---biol-406-website" class="section level2">
+<h2>Quick Start Guide - BIOL 406 Website</h2>
+<div id="access-your-website" class="section level3">
+<h3>🌐 Access Your Website</h3>
+<p><strong>Website URL:</strong> <a
+href="https://j-aragones-botany.github.io/UBC-BIOL-406-Labs.github.io/"
+class="uri">https://j-aragones-botany.github.io/UBC-BIOL-406-Labs.github.io/</a></p>
+<p>The site is live and accessible immediately! GitHub Pages will
+automatically build and deploy any changes you make.</p>
+<hr />
+</div>
+<div id="whats-included" class="section level3">
+<h3>📚 What’s Included</h3>
+<p>Your website comes with 4 main sections:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Home Page</strong> - Welcome, course overview, and quick
+links</li>
+<li><strong>Lab Exercises</strong> - 8 detailed lab protocols with
+learning objectives</li>
+<li><strong>Resources</strong> - Tools, guides, data analysis
+references, and links</li>
+<li><strong>Schedule</strong> - Semester timeline, deadlines, and lab
+times</li>
+</ol>
+<hr />
+</div>
+<div id="how-to-edit-content" class="section level3">
+<h3>✏️ How to Edit Content</h3>
+<p>All content is stored in <strong>Markdown</strong> files
+(<code>.md</code>). Here’s how to make changes:</p>
+<div id="option-1-edit-on-github-easiest" class="section level4">
+<h4>Option 1: Edit on GitHub (Easiest)</h4>
+<ol style="list-style-type: decimal">
+<li>Go to your repository:
+<code>https://github.com/J-aragones-botany/UBC-BIOL-406-Labs.github.io</code></li>
+<li>Click on the file you want to edit (e.g., <code>labs.md</code>)</li>
+<li>Click the pencil icon (Edit) at the top right</li>
+<li>Make your changes</li>
+<li>Click “Commit changes” at the bottom</li>
+<li>The website updates automatically in ~1-2 minutes</li>
+</ol>
+</div>
+<div id="option-2-edit-locally-for-larger-changes"
+class="section level4">
+<h4>Option 2: Edit Locally (For larger changes)</h4>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># Clone your repository (if not already done)</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/J-aragones-botany/UBC-BIOL-406-Labs.github.io.git</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="bu">cd</span> UBC-BIOL-406-Labs.github.io</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co"># Edit files in your favorite text editor</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co"># Then commit and push</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Updated lab content&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="common-customizations" class="section level3">
+<h3>🔧 Common Customizations</h3>
+<div id="change-page-title-or-description" class="section level4">
+<h4>Change Page Title or Description</h4>
+<p>Edit <code>_config.yml</code> and update:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Your New Title&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">description</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Your new description&quot;</span></span></code></pre></div>
+</div>
+<div id="add-or-remove-navigation-links" class="section level4">
+<h4>Add or Remove Navigation Links</h4>
+<p>Edit <code>_layouts/default.html</code> around line 69. Add new
+<code>&lt;li&gt;&lt;a&gt;</code> entries.</p>
+</div>
+<div id="change-colors" class="section level4">
+<h4>Change Colors</h4>
+<p>The color scheme is in <code>_layouts/default.html</code> in the
+<code>&lt;style&gt;</code> section: - <code>#2d5016</code> = Dark green
+(main headings) - <code>#3d6b1f</code> = Medium green (accents) -
+<code>#24401a</code> = Dark green (nav background)</p>
+<p>Change these hex codes to new colors.</p>
+</div>
+<div id="add-a-new-page" class="section level4">
+<h4>Add a New Page</h4>
+<ol style="list-style-type: decimal">
+<li>Create a new <code>.md</code> file (e.g., <code>faq.md</code>)</li>
+<li>Start with:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="an">layout:</span><span class="co"> default</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="an">title:</span><span class="co"> FAQ</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="fu">## Frequently Asked Questions</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>Your content here...</span></code></pre></div>
+<ol start="3" style="list-style-type: decimal">
+<li>Add link to navigation in <code>_layouts/default.html</code></li>
+</ol>
+<hr />
+</div>
+</div>
+<div id="markdown-formatting-quick-reference" class="section level3">
+<h3>📝 Markdown Formatting Quick Reference</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu"># Heading 1</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">## Heading 2</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">### Heading 3</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>**Bold text**</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>*Italic text*</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>~~Strikethrough~~</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">[</span><span class="ot">Link text</span><span class="co">](https://example.com)</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="ss">- </span>Bullet point</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="ss">- </span>Another point</span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="ss">  - </span>Indented point</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="pp">|</span> Column 1 <span class="pp">|</span> Column 2 <span class="pp">|</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="pp">|----------|----------|</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="pp">|</span> Data 1   <span class="pp">|</span> Data 2   <span class="pp">|</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="at">&gt; Block quote</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a>```code block```</span></code></pre></div>
+<hr />
+</div>
+<div id="adding-images" class="section level3">
+<h3>🎨 Adding Images</h3>
+<ol style="list-style-type: decimal">
+<li>Create a folder called <code>images/</code> in your repository</li>
+<li>Upload images there</li>
+<li>Reference in markdown:</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="al">![alt text](/UBC-BIOL-406-Labs.github.io/images/my-image.jpg)</span></span></code></pre></div>
+<hr />
+</div>
+<div id="adding-downloadable-files" class="section level3">
+<h3>📥 Adding Downloadable Files</h3>
+<ol style="list-style-type: decimal">
+<li>Create a folder called <code>files/</code> or
+<code>resources/</code></li>
+<li>Upload your PDFs, data files, etc.</li>
+<li>Link to them in markdown:</li>
+</ol>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co">[</span><span class="ot">Download Lab Protocol PDF</span><span class="co">](/UBC-BIOL-406-Labs.github.io/files/lab1-protocol.pdf)</span></span></code></pre></div>
+<hr />
+</div>
+<div id="useful-markdown-features-for-education" class="section level3">
+<h3>🔍 Useful Markdown Features for Education</h3>
+<p><strong>Info box:</strong></p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="at">&gt; **Note:** This is important information</span></span></code></pre></div>
+<p><strong>Lab procedure with numbering:</strong></p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="ss">1. </span>First step</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="ss">2. </span>Second step</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="ss">3. </span>Third step</span></code></pre></div>
+<p><strong>Multiple columns (cards):</strong> The HTML layout
+automatically formats lab cards. Just structure your content clearly
+with headings.</p>
+<hr />
+</div>
+<div id="testing-locally-optional" class="section level3">
+<h3>🛠️ Testing Locally (Optional)</h3>
+<p>To preview changes before pushing:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Install Jekyll (if not already installed)</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="ex">gem</span> install jekyll bundler</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co"># Navigate to your repository</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="bu">cd</span> UBC-BIOL-406-Labs.github.io</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co"># Start local server</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="ex">bundle</span> exec jekyll serve</span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co"># Visit http://localhost:4000 in your browser</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co"># Changes update automatically as you save files</span></span></code></pre></div>
+<hr />
+</div>
+<div id="important-notes" class="section level3">
+<h3>⚠️ Important Notes</h3>
+<p>✓ Always use the correct baseurl in links:
+<code>/UBC-BIOL-406-Labs.github.io/</code> ✓ GitHub Pages rebuilds
+automatically, usually within 1-2 minutes ✓ The <code>_site/</code>
+folder is auto-generated - don’t edit it ✓ All markdown files must have
+front matter at the top:
+<code>---   layout: default   title: Page Title   ---</code></p>
+<hr />
+</div>
+<div id="need-help" class="section level3">
+<h3>📞 Need Help?</h3>
+<p><strong>GitHub Help:</strong> <a
+href="https://docs.github.com/en/pages"
+class="uri">https://docs.github.com/en/pages</a> <strong>Jekyll
+Documentation:</strong> <a href="https://jekyllrb.com/docs/"
+class="uri">https://jekyllrb.com/docs/</a> <strong>Markdown
+Guide:</strong> <a href="https://www.markdownguide.org/"
+class="uri">https://www.markdownguide.org/</a></p>
+<hr />
+</div>
+<div id="file-structure-reference" class="section level3">
+<h3>📋 File Structure Reference</h3>
+<pre><code>UBC-BIOL-406-Labs.github.io/
+├── README.md                (Project description)
+├── _config.yml              (Site configuration - edit for title/description)
+├── _layouts/
+│   └── default.html         (Template - edit for styling)
+├── index.md                 (Home page - main landing page)
+├── labs.md                  (Lab exercises - main lab content)
+├── resources.md             (Resources page)
+├── schedule.md              (Schedule page)
+├── images/                  (Create folder for images)
+├── files/                   (Create folder for PDFs, etc.)
+└── _site/                   (Auto-generated - don&#39;t edit)</code></pre>
+<hr />
+<p><strong>Happy teaching! 🌿</strong></p>
+</div>
+</div>
+
+<hr>
+
+<div class="version-note">
+  <p>
+    <em>Last substantive update:</em> December 2026 | BIOL 406: Plant Ecology I, University of British Columbia
+  </p>
+</div>
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

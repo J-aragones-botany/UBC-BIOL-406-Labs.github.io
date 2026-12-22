@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Exercises - BIOL 406</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#site-navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">
+        <em style="color: #f2c94c;">The Analysis of Biological Data</em> <span style="color: #e67e22;">by Whitlock and Schluter</span>
+      </a>
+    </div>
+    <div id="site-navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li><a href="index.html">About these labs</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Available resources <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="schedule.html">Schedule</a></li>
+          </ul>
+        </li>
+        <li class="dropdown" id="top-lab-dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Labs <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="lab-1.html">1. Plant Sampling Methods</a></li>
+            <li><a href="lab-2.html">2. Plant Morphology</a></li>
+            <li><a href="lab-3.html">3. Photosynthesis</a></li>
+            <li><a href="lab-4.html">4. Plant Water Relations</a></li>
+            <li><a href="lab-5.html">5. Soil and Nutrition</a></li>
+            <li><a href="lab-6.html">6. Plant Competition</a></li>
+            <li><a href="lab-7.html">7. Community Analysis</a></li>
+            <li><a href="lab-8.html">8. Ecosystem Productivity</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <div class="container-fluid">
+    <img class="site-header-image" src="assets/beetles-only.jpg" alt="">
+    <main class="main-container lab-layout">
+      <aside class="lab-sidebar">
+        <h3>Lab exercises</h3>
+        <ul>
+          <li><a class="active" href="labs.html">Lab overview</a></li>
+          <li><a href="lab-1.html">1. Plant Sampling Methods</a></li>
+          <li><a href="lab-2.html">2. Plant Morphology</a></li>
+          <li><a href="lab-3.html">3. Photosynthesis</a></li>
+          <li><a href="lab-4.html">4. Plant Water Relations</a></li>
+          <li><a href="lab-5.html">5. Soil and Nutrition</a></li>
+          <li><a href="lab-6.html">6. Plant Competition</a></li>
+          <li><a href="lab-7.html">7. Community Analysis</a></li>
+          <li><a href="lab-8.html">8. Ecosystem Productivity</a></li>
+        </ul>
+      </aside>
+      <article class="lab-content">
+        <h1 class="title">Lab Exercises - <em>BIOL 406</em></h1>
+        <hr>
+        <p>Select a laboratory exercise below or use the Lab Exercises menu in the navigation bar.</p>
+        <div class="lab-dropdown" id="lab-dropdown">
+          <button type="button" aria-haspopup="true" aria-expanded="false" id="lab-dropdown-button">Choose a lab <span class="caret"></span></button>
+          <ul class="lab-dropdown-menu">
+            <li><a href="lab-1.html">1. Plant Sampling Methods</a></li>
+            <li><a href="lab-2.html">2. Plant Morphology and Adaptation</a></li>
+            <li><a href="lab-3.html">3. Photosynthesis and Light Response</a></li>
+            <li><a href="lab-4.html">4. Plant Water Relations</a></li>
+            <li><a href="lab-5.html">5. Soil Properties and Plant Nutrition</a></li>
+            <li><a href="lab-6.html">6. Plant Competition</a></li>
+            <li><a href="lab-7.html">7. Community Analysis</a></li>
+            <li><a href="lab-8.html">8. Ecosystem Productivity</a></li>
+          </ul>
+        </div>
+        <h2>Available labs</h2>
+        <div class="lab-overview-list">
+          <a href="lab-1.html"><strong>Lab 1:</strong> Plant Sampling Methods</a>
+          <a href="lab-2.html"><strong>Lab 2:</strong> Plant Morphology and Adaptation</a>
+          <a href="lab-3.html"><strong>Lab 3:</strong> Photosynthesis and Light Response</a>
+          <a href="lab-4.html"><strong>Lab 4:</strong> Plant Water Relations</a>
+          <a href="lab-5.html"><strong>Lab 5:</strong> Soil Properties and Plant Nutrition</a>
+          <a href="lab-6.html"><strong>Lab 6:</strong> Plant Competition</a>
+          <a href="lab-7.html"><strong>Lab 7:</strong> Community Analysis</a>
+          <a href="lab-8.html"><strong>Lab 8:</strong> Ecosystem Productivity</a>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer"><p>BIOL 406: Plant Ecology I, University of British Columbia</p></footer>
+  </div>
+  <script>
+    document.getElementById('lab-dropdown-button').addEventListener('click', function () {
+      var dropdown = document.getElementById('lab-dropdown');
+      dropdown.classList.toggle('open');
+      this.setAttribute('aria-expanded', dropdown.classList.contains('open'));
+    });
+
+    document.querySelector('#top-lab-dropdown .dropdown-toggle').addEventListener('click', function (event) {
+      event.preventDefault();
+      document.getElementById('top-lab-dropdown').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
