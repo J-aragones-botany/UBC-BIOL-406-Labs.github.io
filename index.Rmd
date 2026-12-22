@@ -9,7 +9,7 @@ These lab materials support **BIOL 406: Plant Ecology I** at the University of B
 
 <br>
 
-## Labs by topic
+## Labs Overview
 
 [0. Getting Started](lab-0.html)
 
