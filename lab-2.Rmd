@@ -1,5 +1,5 @@
 ---
-title: "Labs using R: <em>UBC Edition</em> <br>Lab 2. Plant Morphology & Adaptation"
+title: "Lab 1: Field Lab"
 author: ""
 output:
   html_document:
