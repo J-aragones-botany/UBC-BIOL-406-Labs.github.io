@@ -1,6 +1,6 @@
 ---
 title: "Course Schedule - BIOL 406"
-author: ""
+author: "JA"
 output:
   html_document:
     toc: true
@@ -29,3 +29,4 @@ Below is the schedule for BIOL 406: Plant Ecology I Labs for the current semeste
 | 11   | 3/23-3/25 | Presentations, Submission Requirements and Final Check-Ins          | What makes a good presentation? <br>Open work time                               |
 | 12   | 3/30-4/1  |                                                                     |                                                                                  |
 | 13   | 4/6-4/8   | Presentations                                                       | NA                                                                               |
+

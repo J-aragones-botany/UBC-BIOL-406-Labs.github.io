@@ -1,6 +1,6 @@
 ---
 title: "Resources - BIOL 406"
-author: ""
+author: "JA"
 output:
   html_document:
     toc: true
@@ -9,4 +9,4 @@ output:
       collapsed: false
 ---
 
-Temp filler
+Temp Filler 

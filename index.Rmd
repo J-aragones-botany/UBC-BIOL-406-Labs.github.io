@@ -5,15 +5,11 @@ author: ""
 
 ------------------------------------------------------------------------
 
-These lab materials support **BIOL 406: Plant Ecology I** at the University of British Columbia. They introduce field and laboratory methods used to study plant structure, function, populations, communities, and ecosystems.
-
-The exercises are intended to facilitate active, hands-on learning. Some activities may require working with a group, while others will involve individual observation, data collection, and statistical analysis.
-
-Before beginning the labs, review the [course schedule](schedule.html) and [resources](resources.html) needed for each exercise.
+These lab materials support **BIOL 406: Plant Ecology I** at the University of British Columbia. 
 
 <br>
 
-## Labs by topic
+## Labs Overview
 
 [0. Getting Started](lab-0.html)
 
