@@ -1,5 +1,5 @@
 ---
-title: "Lab 1: Field Lab"
+title: "2. R Lab 1: Exploring, Cleaning and Visualizing Data"
 author: ""
 output:
   html_document:

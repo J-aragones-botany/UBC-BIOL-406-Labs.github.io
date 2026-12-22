@@ -1,5 +1,5 @@
 ---
-title: "Labs using R: <em>UBC Edition</em> <br>Lab 12. Lab 12"
+title: "12. Final week"
 author: ""
 output:
   html_document:

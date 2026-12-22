@@ -1,5 +1,5 @@
 ---
-title: "Labs using R: <em>UBC Edition</em> <br>Lab 4. Plant Water Relations"
+title: "4. R Lab 3: Communicating and Interpreting Results"
 author: ""
 output:
   html_document:

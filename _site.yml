@@ -40,8 +40,6 @@ navbar:
           href: lab-12.html
         - text: "13. Open Feedback"
           href: lab-13.html
-        - text: "14. Lecture Presentations"
-          href: lab-14.html
 
 output_dir: "."
 output:
