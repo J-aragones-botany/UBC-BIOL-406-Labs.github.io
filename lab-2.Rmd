@@ -12,30 +12,32 @@ output:
 <br>
 
 # Learning outcomes
-
-- Collect different types of ecological data
-- Connect random sampling methods to experimental goals, identify which are appropriate to each goal.
-- Appreciate the difficulty and complexity of collecting these data, document confounding factors
+- Create R Projects in a tidy shareable format
+- Import and clean data in R
+- Visualize data using basic plotting functions
 
 <br>
 
 ------------------------------------------------------------------------
 
 # Pre-class Activities
-- Ensure Lab 0 is completed, and submitted on Canvas 
-- Complete Pre-reading: 
-- Complete the Pre-lab assignment on Canvas
-- Field Lab Pre-Quiz (Canvas) 
+- Complete Lab 0 and Lab 0 Quiz
 
 <br>
 
+------------------------------------------------------------------------
+<br>
+
+# Overview
+In this lab we will learn to establish our own R Projects, import, clean and visualize data using R. These are the foundations of any data analysis workflow using R and RStudio. It is expected that after this lab, they will be able to maintain and share their R Projects as organized and reproducible units. 
+
+<br>
 ------------------------------------------------------------------------
 
 <br>
 
 # In-class Activities
 
-**Overview**
 
 <br>
 

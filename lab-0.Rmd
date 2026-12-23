@@ -1,5 +1,5 @@
 ---
-title: "0. Getting Started"
+title: "Lab 0: Getting Started"
 author: ""
 output:
   html_document:
@@ -24,8 +24,30 @@ output:
 
 <br> 
 
+# Overview
+
+Ecology is complicated; tracking your work, and thought processes is essential not just within Ecology but many other scientific disciplines as well. Learning to use tools that enable this is one of the best ways to both simplify and organize your own work, but can help others understand it as well. Importantly, using programming tools greatly improves the transparency and reproducibility of your work, which is a key tenet of scientific research. Ecological research especially benefits from programming tools due to the statistical methods we often use. (Would *you* like to train 1000s of linear models by hand?!?!)
+
+In this "Lab" you will independently install the tools we use to achieve this throughout the rest of the course. Although installing new software can be intimidating, navigating these challenges can teach you a lot about how the software works. Additionally, figuring out how to troubleshoot and resolve technological issues as they arise, is a valuable skill that will serve you well in this course and elsewhere. 
+
+**With that being said, if you are unfamiliar with any of these tools and are running into significant difficulties installing them, do not hesitate to reach out to the TAs for assistance.**
+
+The software we will be using:
+
+- R and RStudio 
+
+- Zotero for reference management 
+
+Although many of you may already be familiar with this or similar software, (ie. Python for data analysis or other reference management tools), it is important for us to standardize our tools within this course. If you are familiar with these other tools, take this as an opportunity to learn something new! 
+
+<br> 
+
+-------------------------------------------------------------------------------------
+
+<br>
+
 # Pre-lab Activities: 
-- NA
+- Lab 0 R Quiz
 
 # Activities: 
 - Ensure R and RStudio are correctly set up.
@@ -33,8 +55,59 @@ output:
 - Zotero setup for reference management
 - Submit the Field Lab Questionnaire on Canvas.
 
-# Summary: 
+# R and RStudio
+
+## What is R and RStudio?
+
+R is a programming language and software environment used primarily for data analysis, but can be used for a wide range of applications. If there is an area of scientific study, there is almost certainly an R package that can make your life easier. RStudio is the most common interface for programming in R (Integrated Development Environment - IDE) and what we will be using throughout this course. 
+
+It is worth noting that R and RStudio are separate entities; R is the underlying language and environment, while RStudio is the frame that makes it easier to interact with R. For example, you can install R without RStudio, but you cannot use RStudio without first installing R. RStudio, helps you manage projects, scripts and keep track of your R environment. It is entirely possible to use R without RStudio, but RStudio provides additional tools that make your work more organized, and hence more reproducible. 
+
+## Installing R and RStudio
+
+There are many guides to installing R and RStudio available online, so we will not attempt to write a more comprehensive guide here. Instead, we suggest following the installation instructions provided on the BIOL 300 (Biotstatistics) lab website, which this site is also based on (Thanks Vikram!). If you have taken BIOL 300 in the most recent term, you may already have a working installation on your computer, however, it is still recommended to verify that your installation is up to date. 
+
+Biol 300 Lab Installation Guide: [Link to the guide]
+
+*Please note that installation steps are different between operating systems (Windows, macOS, Linux), so be sure to follow the instructions specific to your system. Apple users especially should make sure to install XQuartz. Without it, certain graphical components of R and RStudio may not function correctly. This is a common cause of installation issues.*
+
+<br>
+
+-------------------------------------------------------------------------------------
+
+# Zotero For Reference Management
+
+## Why Use a reference manager?
+Providing evidence for your claims, and supporting your arguments with reputable sources, is a fundamental component of scientific writing. Many of the writing assignments in this course will require you to properly cite and reference sources for your claims, so having a tool to assist with this process is highly beneficial. Zotero is a reference manager that can help you efficiently collect, organize and recall your sources throughout the research and writing process. It also has useful features such as browser and word processor integration which makes it easy to document your sources during literature searches and access them while writing. It does this by logging your sources in and online database and automatically generating citations and bibliographies in your preferred citation style. Frankly, it is a great way to avoid the 1 hour before deadline citation scramble! 
+
+## Installing Zotero
+
+### Standalone Zotero Application
+Downloading and installing the standalone Zotero application itself is straightforward. The best way to do this is by following the instructions provided on the official Zotero website for your operating system.
+
+Official Zotero Installation Guide: https://www.zotero.org/download/
+
+*Note the website only displays "Zotero For Windows" however if you click "Other versions" underneath it you will find the installation options for macOS and Linux as well.*
+
+
+### Zotero Connector for Web Browsers
+However, in addition to the standalone application, you will likely want to install the Zotero Connector for your web browser. This may vary depending on the browser you use, but is available for most major browsers including Chrome, Firefox, and Safari. It can be accessed from the same page as the standalone download. 
+
+Official Zotero Connector Guide: https://www.zotero.org/download/
+
+*Note that the Zotero Connector is a browser extension and will not function without the standalone Zotero application installed on your computer.*
+
+### Zotero For Word Processors
+
+As previously mentioned, Zotero also integrates with word processors such as Microsoft Word. This allows you to instantly insert citations and formatted bibliographies from your zotero library into your word documents while you write. Even better, each citation is a unique linked reference that can be easily updated. When you are finished writing you can automatically generate a complete bibliography with all the sources you cited in your document.
+
+Please refer to the official Zotero documentation for your preferred word processor:
+
+- Google Docs: https://www.zotero.org/support/google_docs
+
+- Microsoft Word: https://www.zotero.org/support/word_processor_plugin_usage
+
 
 # Post-lab Activities: 
 - Submit the Field Lab Questionnaire on Canvas.
-- Complete the Lab 0 Lab Quiz
+- Complete the Lab 0 Quiz

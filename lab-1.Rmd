@@ -14,17 +14,27 @@ output:
 # Learning outcomes
 
 - Collect different types of ecological data
-- Connect random sampling methods to experimental goals, identify which are appropriate to each goal.
-- Appreciate the difficulty and complexity of collecting these data, document confounding factors
+- Connect random sampling methods to experimental goals, which are appropriate to each goal.
+- Appreciate the challenges collecting field data, document confounding factors
+- Identify trade-offs in different sampling methods
 
 <br>
+
+# Overview 
+
+In this lab, students will be introduced to common sampling methods used in ecological research, and gain hands on experience collecting plant data in the field. We will cover different sampling methods related to plant ecology, discuss their advantages and limitations, and appropriate trade-offs based on experimental goals. 
 
 ------------------------------------------------------------------------
 
 # Pre-class Activities
-- Read Pages 1-16: [Krebs Chapter 4](https://www.zoology.ubc.ca/~krebs/downloads/krebs_chapter_04_2017.pdf) 
+
+To prepare for this lab, students should complete the following pre-class activities:
+
+- Read Pages 1-16: [Krebs Chapter 4] (https://www.zoology.ubc.ca/~krebs/downloads/krebs_chapter_04_2017.pdf) 
 - Read Field Lab Manual: (On Canvas) 
 - Field Lab Pre-Quiz (Canvas) 
+
+The goal of each pre-reading activity is to familiarize students with the methods we will use for this lab. Completing the pre-quiz ensures that students have understood the key concepts before attending the field session.
 
 <br>
 
@@ -34,7 +44,40 @@ output:
 
 # In-class Activities
 
-- This section will cover the in-class activities for lab 1, and explain expectations/locations for the students. 
+The first step in understanding any ecological community is to describe the patterns in the
+community. What associations are there between abundance of each species and
+environmental conditions such as soil moisture or soil type? Do certain species tend to
+positively or negatively covary in distribution or abundance? How do community level
+characteristics such as number of species or productivity vary with environmental conditions?
+Once these patterns have been quantified, we can ask why these patterns exist and what
+mechanisms cause them.
+
+The most widely used plant community sampling techniques involve (1) quadrats within which
+individuals are counted and measured, (2) line transects along which intercepted individuals are
+measured, and (3) points at which measurements are made of distance to and attributes of the
+nearest individuals. The quadrat technique is easy to use in communities with a profile low
+enough that a frame can be placed over the area to be sampled, or a radius line rotated
+around a central point. It is also appropriate for forest communities that are open enough to
+allow plot boundaries to be marked easily and accurately with a tape measure. The
+line-transect technique is effective for low, dense communities in which quadrats are difficult to
+place on the surface. It is also the easiest technique to use when individual organisms are
+difficult to distinguish from one another, or are irregular in shape. Point-based techniques are
+best when individuals are widely spaced or when the dominant organisms are large and dense
+enough that quadrat boundaries or straight transect lines are difficult to lay out.
+
+For any sampling procedure, it is usually most convenient to establish a baseline along one
+side of the overall sampling area or through the area’s center. Quadrats, transects, or sampling
+points can be located randomly, in a stratified random manner, or systematically with reference
+to this baseline. Quadrats or sampling points can be located randomly by drawing pairs of
+random numbers to serve as coordinates of sampling locations, one number indicating the
+distance along the baseline, the other the distance into the area. Transects for line-intercept
+measurements can be initiated at randomly chosen points along the baseline. For stratified
+random sampling, the entire stand is divided into subareas (“strata”) that are determined
+systematically (e.g., by dividing the sampling area into equal subintervals) or biologically (e.g.,
+by environmental features). Equal numbers of quadrats, transects, or sampling points can then
+be located randomly within the strata. Another term you will encounter in the sampling literature is
+haphazard, which is a technical term (really!) for a design that is not truly random but meant to
+be an approximation of one.
 
 <br>
 
@@ -42,9 +85,8 @@ output:
 
 <br>
 
-# Post-class Activities
-
-*Complete the post-lab assignment on Canvas.*
-
+# Post-class Activities:
 - Submit a .csv file containing your collected data in the post-lab assignment on Canvas.
-- Submit three questions related to your observations during the field lab exercise.
+   - If you are not familiar with creating .csv files, refer to the instructions provided here: (BIOL 300 Link). This should involve, entering your collected data into a spreadsheet program (e.g., Excel or Google Sheets) and saving the file in the .csv format.
+- Submit three research questions related to your observations during the field lab exercise.
+- Make sure Lab 0 is completed, and complete the Lab 2 Pre-lab assignment on Canvas.

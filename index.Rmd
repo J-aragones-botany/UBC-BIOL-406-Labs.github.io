@@ -9,13 +9,13 @@ author: ""
 
 # Welcome! 
 
-This website contains all the lab materials for **BIOL 406: Plant Ecology I** at the University of British Columbia. The aim of these labs is to provide students with hands-on experience in plant ecology, from fieldwork to data analysis and scientific communication. Each lab builds on previous material, so it is important to stay up to date! 
+This website contains all the lab materials for **BIOL 406: Plant Ecology I** at the University of British Columbia. The aim of these labs is to provide students with hands-on experience in plant ecology, from fieldwork through data analysis and scientific communication. Each lab builds on previous material, so it is important to stay up to date! Labs will be released in order throughout the term.
 
-Below you can find an overview of all the labs and access each lab page. Note that some labs may have additional resources or data files, and that submission requirements for each lab may differ **SO READ EACH ASSIGNMENT CAREFULLY**. There is no uniform submission process for all labs, however the deadlines are mostly standardized for each assignment. 
+Below you can find an overview of all the Labs and access each lab page. Note that some labs may have additional resources or data files, and that submission requirements for each lab may differ **SO READ EACH ASSIGNMENT CAREFULLY**. There is no uniform submission process for all labs, however the deadlines are mostly standardized for each assignment. 
 
 Each lab page should be self contained and provide all the necessary information to complete the lab successfully. Some assignments may require materials from previous labs, so it is important to keep track of your work, and stay organized! 
 
-On this website, lab pages are organized into pre, during and post lab sections to help orient you to deadlines and what is expected at the beginning and end of each lab. Please make sure pre-lab activities are compleded before attending the lab sessions, and post-lab activities. Many are required for each lab so please pay attention to these. 
+On this website, lab pages are organized into pre, during and post lab sections to help orient you to deadlines and what is expected at the beginning and end of each lab. Please make sure pre-lab activities are completed before attending the lab sessions, and post-lab activities. Many are required for each lab so please pay attention to these. 
 
 If you have any questions about BIOL 406 Labs please first consult the lab syllabus [here](syllabus.html). If your question is not addressed in the syllabus, please reach out to your lab section's TA! 
 
