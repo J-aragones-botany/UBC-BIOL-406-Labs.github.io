@@ -1,5 +1,5 @@
 ---
-title: "Lab 0. Getting Started"
+title: "0. Getting Started"
 author: ""
 output:
   html_document:
