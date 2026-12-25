@@ -46,6 +46,112 @@
 
 
 
+<style type="text/css">
+  code {
+    white-space: pre;
+  }
+  .sourceCode {
+    overflow: visible;
+  }
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    background-color: #ffffff;
+    color: #a0a0a0;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #a0a0a0;  padding-left: 4px; }
+div.sourceCode
+  { color: #1f1c1b; background-color: #ffffff; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span { color: #1f1c1b; } /* Normal */
+code span.al { color: #bf0303; background-color: #f7e6e6; font-weight: bold; } /* Alert */
+code span.an { color: #ca60ca; } /* Annotation */
+code span.at { color: #0057ae; } /* Attribute */
+code span.bn { color: #b08000; } /* BaseN */
+code span.bu { color: #644a9b; font-weight: bold; } /* BuiltIn */
+code span.cf { color: #1f1c1b; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #924c9d; } /* Char */
+code span.cn { color: #aa5500; } /* Constant */
+code span.co { color: #898887; } /* Comment */
+code span.cv { color: #0095ff; } /* CommentVar */
+code span.do { color: #607880; } /* Documentation */
+code span.dt { color: #0057ae; } /* DataType */
+code span.dv { color: #b08000; } /* DecVal */
+code span.er { color: #bf0303; text-decoration: underline; } /* Error */
+code span.ex { color: #0095ff; font-weight: bold; } /* Extension */
+code span.fl { color: #b08000; } /* Float */
+code span.fu { color: #644a9b; } /* Function */
+code span.im { color: #ff5500; } /* Import */
+code span.in { color: #b08000; } /* Information */
+code span.kw { color: #1f1c1b; font-weight: bold; } /* Keyword */
+code span.op { color: #1f1c1b; } /* Operator */
+code span.ot { color: #006e28; } /* Other */
+code span.pp { color: #006e28; } /* Preprocessor */
+code span.re { color: #0057ae; background-color: #e0e9f8; } /* RegionMarker */
+code span.sc { color: #3daee9; } /* SpecialChar */
+code span.ss { color: #ff5500; } /* SpecialString */
+code span.st { color: #bf0303; } /* String */
+code span.va { color: #0057ae; } /* Variable */
+code span.vs { color: #bf0303; } /* VerbatimString */
+code span.wa { color: #bf0303; } /* Warning */
+
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
 
 
 
@@ -455,11 +561,9 @@ Visualizing Data</h1>
 <div id="learning-outcomes" class="section level1">
 <h1>Learning outcomes</h1>
 <ul>
-<li>Collect different types of ecological data</li>
-<li>Connect random sampling methods to experimental goals, identify
-which are appropriate to each goal.</li>
-<li>Appreciate the difficulty and complexity of collecting these data,
-document confounding factors</li>
+<li>Create R Projects in a tidy shareable format</li>
+<li>Import and clean data in R</li>
+<li>Visualize data using basic plotting functions</li>
 </ul>
 <p><br></p>
 <hr />
@@ -467,32 +571,444 @@ document confounding factors</li>
 <div id="pre-class-activities" class="section level1">
 <h1>Pre-class Activities</h1>
 <ul>
-<li>Ensure Lab 0 is completed, and submitted on Canvas</li>
-<li>Complete Pre-reading:</li>
-<li>Complete the Pre-lab assignment on Canvas</li>
-<li>Field Lab Pre-Quiz (Canvas)</li>
+<li>Complete Lab 0 and Lab 0 Quiz</li>
 </ul>
 <p><br></p>
-<hr />
+<table>
+<colgroup>
+<col width="100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><br></td>
+</tr>
+<tr class="even">
+<td align="left"># Overview In this lab we will learn to establish our
+own R Projects, import, clean and visualize data using R. These are the
+foundations of any data analysis workflow using R and RStudio. It is
+expected that after this lab, they will be able to maintain and share
+their R Projects as organized and reproducible units.</td>
+</tr>
+<tr class="odd">
+<td align="left"><br></td>
+</tr>
+</tbody>
+</table>
 <p><br></p>
 </div>
 <div id="in-class-activities" class="section level1">
-<h1>In-class Activities</h1>
-<p><strong>Overview</strong></p>
+<h1>In-class Activities:</h1>
+<div id="getting-established-in-r" class="section level2">
+<h2>1. Getting Established in R</h2>
+<div id="what-is-an-r-project" class="section level3">
+<h3>What is an R Project?</h3>
+<p>An R Project is a self-contained directory (folder) that when opened
+in RStudio, automatically sets the working directory to the location of
+the project file. A .Rproj file is created to manage the project. In
+addition to the working directory management, it can also store
+project-specific settings, history and other information that helps
+maintain a consistent and reproducible workflow. When you share an
+Rproject, all of the necessary files and settings are indexed, ensuring
+that others can easily reproduce your analysis. When you submit your
+work for this class, you should submit the entire R Project
+directory!</p>
+</div>
+<div id="creating-an-r-project" class="section level3">
+<h3>Creating an R Project</h3>
+<p>To create an R Project, go to <code>File</code> -&gt;
+<code>New Project</code> in RStudio, and follow the prompts to either
+create a new directory for your project or use an existing one.</p>
+<p>Once created, a <code>.Rproj</code> file will be generated, which you
+can open to work within the project environment.</p>
+</div>
+<div id="organizing-folders-within-an-r-project" class="section level3">
+<h3>Organizing Folders within an R Project</h3>
+<p>It is important to maintain clear and consistent folder structures
+within your R Project. This both improves your own workflow, but also
+ensures that others can more easily follow your work within and locate
+files.</p>
+<p>For our class, we will be using the following folder structure within
+our R Project:</p>
+<ul>
+<li><code>data/</code> : To store raw and cleaned data files.</li>
+<li><code>scripts/</code> : To store R scripts for data cleaning,
+analysis, and visualization.</li>
+<li><code>figures/</code> : To store generated plots and figures.</li>
+<li><code>docs/</code> : To store any supplementary documents or
+reports.</li>
+<li><code>output/</code> : To store output files such as tables or
+processed data.</li>
+</ul>
+<p>To create this folder you can manually create each directory within
+your R Project using the Files Pane in RStudio, OR create them using R
+commands such as <code>dir.create()</code> for each folder.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">&quot;data&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">&quot;scripts&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">&quot;figures&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">&quot;docs&quot;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">&quot;output&quot;</span>)</span></code></pre></div>
+</div>
+<div id="referencing-folders-within-an-r-project"
+class="section level3">
+<h3>Referencing Folders within an R Project</h3>
+<p>Recall that when we are working within an R Project, the working
+directory is automatically set to the location of the
+<code>.Rproj</code> file. This means that we can reference files in our
+scripts without the need for absolute paths.</p>
+<p>Rather than defining a file’s path like this:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>absolute_path <span class="ot">&lt;-</span> <span class="st">&quot;C:/Users/User/Desktop/LOCATION_OF_R_PROJECT/data/plants.csv&quot;</span></span></code></pre></div>
+<p>R Projects allow for this:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>relative_path <span class="ot">&lt;-</span> <span class="st">&quot;data/plants.csv&quot;</span></span></code></pre></div>
+<p>Both of these paths point to the same place, but your .Rproj tells R
+to start by looking in your working directory
+<code>"C:/Users/User/Desktop/YOUR_R_PROJECT/"</code>, so you don’t need
+to reference this path when you interact with files within your .Rproj.
+This make sharing your work with other significantly easier, because
+their computer likely has a different folder structure than yours. If
+James shares his work with Jane, but uses absolute paths:
+<code>"C:/Windows/Users/James/Desktop/R Stuff/YOUR_R_PROJECT/data"</code>
+, but Jane’s computer is setup such that
+<code>"C:/School/Jane/R Stuff/YOUR_R_PROJECT"</code> when Jane opens up
+Jame’s R project on her computer, R will not be able to find the files
+specified in the script!<br />
+</p>
+<p>It is usually best to avoid using absolute paths in your R scripts,
+and you will not encounter scenarios that require them in this class.
+<strong>Please note that when you submit your .Rproj file we expect that
+your scripts use ONLY relative paths.</strong></p>
+</div>
+<div id="good-style-and-formatting-in-your-r-scripts"
+class="section level3">
+<h3>Good Style and Formatting in your R Scripts</h3>
+<p>Just as it is important to maintain clear folder structures, it is
+equally important to maintain clear and consistent formatting within
+your scripts. This includes using meaningful variable names, adding
+comments that explain your code, and organizing your code into logical
+sections.</p>
+<p>Rather than doing this:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="do">## Messy code</span></span></code></pre></div>
+<p>We should do this:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="do">## Clean and well-formatted code</span></span></code></pre></div>
+<p>A writer’s job is to make their story as clear and easy to follow as
+possible. Similarly, YOUR job as a scientist is to make your writing AND
+code easy to follow. While there is no singly correct way to format your
+code.</p>
+<p>We would highly recommend adopting a consistent style for formatting
+your code. While this is not a strict requirement for the course,
+attempts at maintaining good style will be expected and appreciated. A
+submission with 50 lines of code that is absent of attempts to maintain
+good style will <strong>Not</strong> recieve full marks…</p>
+<p>Luckily there are many resources available to help you maintain good
+coding style, such as the <a
+href="https://style.tidyverse.org/">Tidyverse Style Guide</a>.</p>
+<p>Even more convenient, is the <a
+href="https://styler.r-lib.org/">styler package</a>, which will
+automatically format your R code according to the Tidyverse Style Guide
+<strong>Within R Studio</strong>. This can save you time but also ensure
+that your code remains consistently formatted throughout your
+project.</p>
+<p>We will not discuss these topics further here, but we encourage you
+to integrate good practices into your scripts!</p>
 <p><br></p>
+</div>
+</div>
+<div id="tidying-ecological-data" class="section level2">
+<h2>2. Tidying Ecological Data</h2>
 <hr />
-<p><br></p>
+<div id="overview" class="section level3">
+<h3>Overview</h3>
+<p>Now that we have reviewed how to maintain tidy R projects, and
+produce tidy scripts, we can move on to finally applying R to ecological
+research!</p>
+<p>Field work is messy, and the data we can sometimes reflect that.
+While we are often told to keep our field datasets tidy and clean, we
+<em>sometimes</em> forget. Futhermore, we seldom do fieldwork in
+isolation, so inconsistencies introduced by different observers can lead
+to problems in our datasets that prevent us from using them in our
+results. Othertimes, we may decide later, that the structure of our
+datasets need to be modified to accommodate a particular statistical
+analysis. Either way, learning to manipulate the data you collect with
+reproducible tidying workflows (ie. NOT Excel…) is a key skill of
+studying ecology.</p>
+</div>
+<div id="setup" class="section level3">
+<h3>Setup</h3>
+<p>Recall in Part 1 of this lab, that we created several folders, one of
+which we called data. On canvas there is a folder “BLANK” (Available
+Here) which contains two .csv files. Please take these files and add
+them to the <code>/data</code> folder in your .Rproject.<br />
+<br />
+It should look like this in the Files Pane of RStudio:</p>
+</div>
+<div id="script-headers" class="section level3">
+<h3>Script Headers</h3>
+<p>Now, we’ll create a new script. Click the white page with a + icon in
+the top left corner:</p>
+<p>IMAGE<br />
+<br />
+And then <code>R Script</code>. This will create a new script that opens
+in the Editor Pane.<br />
+<br />
+Before we begin working, it is good practice to first name and save your
+script. In this case, lets call it <code>"lab-2-class.r"</code> and save
+it to our <code>/scripts</code>. For every script we create we also need
+to add important contextual information. There are many correct ways to
+do this, but it should be separate from the main body of code, and
+contain the authors, date of most recent edits, and purpose, in our case
+we will also add the course and lab section information.<br />
+<br />
+Here is an example; feel free to use it for your own scripts.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># ----------------------------------------------------------------------</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co"># Plant Ecology (BIOL406) - 2026                  </span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co"># Lab 2: Exploring, Cleaning and Visualizing Data      </span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co"># Jacob Aragones - Tuesday Lab </span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co"># ----------------------------------------------------------------------</span></span></code></pre></div>
+</div>
+<div id="the-tidyverse" class="section level3">
+<h3>The Tidyverse</h3>
+<p>Now that our script is set up lets load the package we will need to
+tidy our data. If you need a refresher on R packages refer here: INSERT.
+In our case the <code>tidyverse</code> package is best suited for the
+goals of this script (Can you guess what it does?…).<br />
+<br />
+The <code>tidyverse</code> is a “meta-package” (hence the “verse”) of R
+packages that contain functions for manipulating tabular data that are
+useful for most analyses. I use it so frequently that I sometimes
+copy/paste it in with my header. The <code>tidyverse</code> package
+itself is comprised of many separate packages that are compatible when
+simultaneously loaded into R (Not always guaranteed!).<br />
+<br />
+Generally, Loading packages should happen at the very top of your
+script, right underneath your header.</p>
+<p>Lets load <code>tidyverse</code> now:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Libraries ----------------------------------------------------</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;tidyverse&quot;</span>) </span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co"># Note you will need to run this EVERY time you want to use these functions even in the same script</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co"># If this doesn&#39;t work or if you get: Error in library(&quot;tidyverse&quot;) : there is no package called ‘tidyverse’</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co"># Run install.packages() first</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;tidyverse&quot;</span>)</span></code></pre></div>
+</div>
+<div id="importing-data" class="section level3">
+<h3>Importing Data</h3>
+<p>Our R environment now contains the packages needed to continue with
+our analysis. Lets read our .csv files from earlier into our R
+environment.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Data ---------------------------------------------</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/good.csv&quot;</span>) <span class="co"># James</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>good_csv <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/bad.csv&quot;</span>) <span class="co"># Jane</span></span></code></pre></div>
+<p>Within R we have several options to for initially inspecting these
+data frames, with functions such as <code>str()</code> . Lets try
+<code>str()</code> first:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="do">## Checking structure of dataframes</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="fu">str</span>(bad_csv)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">str</span>(good_csv)</span></code></pre></div>
+<p>Alternatively, we can use the Environment pane within RStudio,
+located in the top Right corner.</p>
+<p>Although we can see several important characteristics in the pane
+itself, we can also inspect other attributes by opening the object
+itself.<br />
+<br />
+In addition to inspecting the data table itself, RStudio will also
+summarize simple characteristics of each column. While this is useful
+for quickly checking that your dataframe is formatted as expected, it in
+no way constitutes a conclusive analysis. Answers that reference these
+values will not be accepted.</p>
+<p>If we quickly inspect each dataframe, we can see that despite using
+the same methods, each observer entered their data differently. Before
+we can start testing hypotheses with this data, we must first tidy it
+up!</p>
+</div>
+<div id="manipulating-data" class="section level3">
+<h3>Manipulating Data</h3>
+<p>This means that before we can begin summarizing our data, we first
+need to clean each and reformat each dataset. Luckily, within R, there
+are many ways to do this. Within the <code>tidyverse</code> there are
+hundreds of functions to choose from that can help you with these
+issues, which I encourage you to explore on your own time. In this lab,
+we will focus on the following:</p>
+<ul>
+<li><p><code>pivot_longer()</code></p></li>
+<li><p><code>pivot_wider()</code></p></li>
+<li><p><code>full_join()</code></p></li>
+<li><p><code>rename()</code></p></li>
+<li><p><code>mutate()</code></p></li>
+<li><p><code>select()</code></p></li>
+<li><p><code>group_by()</code></p></li>
+<li><p><code>count()</code></p></li>
+<li><p><code>summarise()</code></p></li>
+<li><p><code>filter()</code></p></li>
+<li><p><code>%&gt;%</code></p></li>
+</ul>
+<p>If you need to look up references for these functions, please refer
+to the <code>help()</code> function, or the help pane in R Studio.</p>
+<hr />
+</div>
+<div id="select" class="section level3">
+<h3><code>select()</code></h3>
+<p>To begin tidying this dataset, we must first decide which columns are
+need to be retained. Not all of the data recorded in our data frames are
+necessary for our downstream analyses.</p>
+<p>Lets remove the unnecessary columns in BAD_CSV so closer match those
+in GOOD_CSV. This can be done with two methods.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># Method 1</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">select</span>(bad_csv, COL_1, COL_2, COL_3)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co"># Method 2 </span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">select</span>(bad_csv, <span class="sc">!</span>COL_4, <span class="sc">!</span>COL_5, <span class="sc">!</span>COL_6)</span></code></pre></div>
+<hr />
+</div>
+<div id="rename" class="section level3">
+<h3><code>rename()</code></h3>
+<p>Now that we’ve removed the extra columns, lets clean up the column
+names. Now that we have the right columns, lets make sure there names
+match before we join them. While it is possible to merge dataframes
+without directly matching names, this is usually poor practice and can
+result in unintentional scrambling of your data.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">rename</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>                bad_csv, </span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>                COL1 <span class="sc">==</span> col_1,</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>                <span class="at">COL2 =</span> col_2</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>                )   </span></code></pre></div>
+<hr />
+</div>
+<div id="summary" class="section level3">
+<h3><code>summary()</code></h3>
+<p>Now that our names are mostly matching, lets check each dataset for
+errors. For this we can use <code>table()</code></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="co"># Quick check</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">summary</span>(good_csv)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="fu">summary</span>(bad_csv)</span></code></pre></div>
+<p>It seems many of our columns are riddled with NAs and illogical
+values. We should remove them.</p>
+<hr />
+</div>
+<div id="filter" class="section level3">
+<h3><code>filter()</code></h3>
+<p><code>filter()</code> is an incredibly useful function, and is by far
+and away the one we use the most from the tidyverse. Lets get rid of
+those pesky irregular values using it.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">filter</span>(bad_csv,</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>                 argument)</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="fu">table</span>(bad_csv) </span></code></pre></div>
+<p>Awesome! Looks like we were able to remove those NAs.</p>
+<hr />
+</div>
+<div id="pipes" class="section level3">
+<h3><code>%&gt;% (Pipes)</code></h3>
+<p>Until now, we have been executing each of our cleaning steps as
+standalone operations. While this might be appropriate for shorter
+tidying operations, this approach will clutter your environment with
+unnecessary intermediate objects quickly. This creates a lot of
+unnecessary work.</p>
+<p>For example, if we take all of our previous cleaning steps, and merge
+them into one script we would get this:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="co"># Method 1</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">select</span>(bad_csv, COL_1, COL_2, COL_3)</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co"># Method 2 </span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">select</span>(bad_csv, <span class="sc">!</span>COL_4, <span class="sc">!</span>COL_5, <span class="sc">!</span>COL_6)</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a><span class="co"># Rename Columns</span></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">rename</span>(</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>                bad_csv, </span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a>                COL1 <span class="sc">==</span> col_1,</span>
+<span id="cb14-11"><a href="#cb14-11" tabindex="-1"></a>                <span class="at">COL2 =</span> col_2</span>
+<span id="cb14-12"><a href="#cb14-12" tabindex="-1"></a>                )   </span>
+<span id="cb14-13"><a href="#cb14-13" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> <span class="fu">filter</span>(bad_csv,</span>
+<span id="cb14-15"><a href="#cb14-15" tabindex="-1"></a>                 argument)</span>
+<span id="cb14-16"><a href="#cb14-16" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" tabindex="-1"></a><span class="fu">table</span>(bad_csv) </span></code></pre></div>
+<p>Whereas with a <code>%&gt;%</code> we can chain functions together.
+<code>%&gt;%</code> take the output of a function and pass it as the
+first argument to the following function. Rather than writing a function
+as <code>function(data, arguments)</code> pipes let you write it as
+<code>data %&gt;% function(arguments)</code>. All of the
+<code>tidyverse</code> functions take dataframes as the first argument,
+although <code>%&gt;%</code>’s work with other packages as well.</p>
+<p>Lets rewrite the previous chunk with <code>%&gt;%</code>’s
+instead:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="co"># Method 1</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> bad_csv <span class="sc">%&gt;%</span> </span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>    <span class="fu">select</span>(bad_csv, COL_1, COL_2, COL_3) <span class="sc">%&gt;%</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>    <span class="fu">rename</span>(COL1 <span class="sc">==</span> col_1,<span class="at">COL2 =</span> col_2) <span class="sc">%&gt;%</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>    <span class="fu">filter</span>(bad_csv, argument)</span></code></pre></div>
+<p>Much shorter!</p>
+<hr />
+</div>
+<div id="mutate" class="section level3">
+<h3><code>mutate()</code></h3>
+<p>Now that <code>bad_csv</code> is cleaned up, lets see what we are
+still missing from <code>good_csv</code>.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="fu">summary</span>(good_csv)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="fu">summary</span>(bad_csv)</span></code></pre></div>
+<p>Looks like we still have some work to do. <code>good_csv</code> has
+the column <code>mutated_COL_EX</code> which doesn’t appear in the
+<code>bad_csv</code>. We should check the <code>READ_ME.txt</code> that
+came with the files when we downloaded them to see how it was
+calculated. It also seems that the column <code>CHR_COL</code> is a
+character data type in <code>bad_csv</code> but a factor data type in
+<code>good_csv</code>. This is an important distinction in R, learn why
+visit here:</p>
+<p>Consulting the read_me, <code>mutated_COL_EX</code> seemed to be
+generated by adding columns <code>COL_1</code>and <code>COL_2</code>
+lets use <code>mutate()</code> to create that column in
+<code>bad_csv</code>. Lets add it as a new step in our pipe.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> bad_csv <span class="sc">%&gt;%</span> </span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>    <span class="fu">select</span>(bad_csv, COL_1, COL_2, COL_3) <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>    <span class="fu">rename</span>(COL1 <span class="sc">==</span> col_1,<span class="at">COL2 =</span> col_2) <span class="sc">%&gt;%</span></span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>    <span class="fu">filter</span>(bad_csv, argument) <span class="sc">%&gt;%</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">mutated_COL_EX =</span> (COL1 <span class="sc">+</span> COL2))</span></code></pre></div>
+<p>We can also change characteristics of columns that already exist in
+our dataframe:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>bad_csv <span class="ot">&lt;-</span> bad_csv <span class="sc">%&gt;%</span> </span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>    <span class="fu">select</span>(bad_csv, COL_1, COL_2, COL_3) <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>    <span class="fu">rename</span>(COL1 <span class="sc">==</span> col_1,<span class="at">COL2 =</span> col_2) <span class="sc">%&gt;%</span></span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>    <span class="fu">filter</span>(bad_csv, argument) <span class="sc">%&gt;%</span></span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">mutated_COL_EX =</span> (COL1 <span class="sc">+</span> COL2)) <span class="sc">%&gt;%</span></span>
+<span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">CHR_COL =</span> <span class="fu">as.factor</span>(CHR_COL))</span></code></pre></div>
+<hr />
+</div>
+<div id="full_join" class="section level3">
+<h3><code>full_join()</code></h3>
+<p>Now that the structure and naming of our datasets, lets join
+them.</p>
+<hr />
+</div>
+</div>
+<div id="wide-vs.-long-data" class="section level2">
+<h2>Wide vs. Long Data</h2>
+<hr />
+<div id="pivot_longer" class="section level3">
+<h3><code>pivot_longer()</code></h3>
+<hr />
+</div>
+<div id="pivot_wider" class="section level3">
+<h3><code>pivot_wider()</code></h3>
+</div>
+</div>
 </div>
 <div id="post-class-activities" class="section level1">
 <h1>Post-class Activities</h1>
 <p><em>Complete the post-lab assignment on Canvas.</em></p>
 <ul>
-<li>Submit a .csv file (If you are unclear on this refer here: )
-containing your collected data in the post-lab assignment on
-Canvas.</li>
-<li>Submit three questions related to your observations during the field
-lab exercise.</li>
+<li><strong>Submit Lab 2 Post-Class Activities</strong></li>
+<li><strong>Mini-Capstone Step 1</strong></li>
 </ul>
+<p>Also recall that as part of Lab 2, we asked you to submit a .csv of
+the data your group collected in the field.</p>
 </div>
 
 <hr>

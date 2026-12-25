@@ -9,6 +9,10 @@ output:
       collapsed: false
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE)
+```
+
 <br>
 
 # Learning outcomes
