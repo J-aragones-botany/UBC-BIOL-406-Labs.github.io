@@ -368,7 +368,7 @@ bad_csv <- bad_csv %>%
     select(bad_csv, COL_1, COL_2, COL_3) %>%
     rename(COL1 == col_1,COL2 = col_2) %>%
     filter(bad_csv, argument) %>%
-    mutate(mutated_COL_EX = (COL1 + COL2)))
+    mutate(mutated_COL_EX = (COL1 + COL2))
 ```
 
 We can also change characteristics of columns that already exist in our dataframe:
@@ -378,7 +378,7 @@ bad_csv <- bad_csv %>%
     select(bad_csv, COL_1, COL_2, COL_3) %>%
     rename(COL1 == col_1,COL2 = col_2) %>%
     filter(bad_csv, argument) %>%
-    mutate(mutated_COL_EX = (COL1 + COL2))) %>%
+    mutate(mutated_COL_EX = (COL1 + COL2)) %>%
     mutate(CHR_COL = as.factor(CHR_COL))
 ```
 
