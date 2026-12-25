@@ -12,6 +12,7 @@ output:
 <br>
 
 # Learning outcomes
+
 - Create R Projects in a tidy shareable format
 - Import and clean data in R
 - Visualize data using basic plotting functions
@@ -21,33 +22,397 @@ output:
 ------------------------------------------------------------------------
 
 # Pre-class Activities
+
 - Complete Lab 0 and Lab 0 Quiz
 
 <br>
 
+|  |
+|:-----------------------------------------------------------------------|
+| <br> |
+| \# Overview In this lab we will learn to establish our own R Projects, import, clean and visualize data using R. These are the foundations of any data analysis workflow using R and RStudio. It is expected that after this lab, they will be able to maintain and share their R Projects as organized and reproducible units. |
+| <br> |
+
+<br>
+
+# In-class Activities:
+
+## 1. Getting Established in R
+
+### What is an R Project?
+
+An R Project is a self-contained directory (folder) that when opened in RStudio, automatically sets the working directory to the location of the project file. A .Rproj file is created to manage the project. In addition to the working directory management, it can also store project-specific settings, history and other information that helps maintain a consistent and reproducible workflow. When you share an Rproject, all of the necessary files and settings are indexed, ensuring that others can easily reproduce your analysis. When you submit your work for this class, you should submit the entire R Project directory!
+
+### Creating an R Project
+
+To create an R Project, go to `File` -\> `New Project` in RStudio, and follow the prompts to either create a new directory for your project or use an existing one.
+
+Once created, a `.Rproj` file will be generated, which you can open to work within the project environment.
+
+### Organizing Folders within an R Project
+
+It is important to maintain clear and consistent folder structures within your R Project. This both improves your own workflow, but also ensures that others can more easily follow your work within and locate files.
+
+For our class, we will be using the following folder structure within our R Project:
+
+- `data/` : To store raw and cleaned data files.
+- `scripts/` : To store R scripts for data cleaning, analysis, and visualization.
+- `figures/` : To store generated plots and figures.
+- `docs/` : To store any supplementary documents or reports.
+- `output/` : To store output files such as tables or processed data.
+
+To create this folder you can manually create each directory within your R Project using the Files Pane in RStudio, OR create them using R commands such as `dir.create()` for each folder.
+
+```{r, eval = FALSE}
+dir.create("data")
+dir.create("scripts")
+dir.create("figures")
+dir.create("docs")
+dir.create("output")
+```
+
+### Referencing Folders within an R Project
+
+Recall that when we are working within an R Project, the working directory is automatically set to the location of the `.Rproj` file. This means that we can reference files in our scripts without the need for absolute paths.
+
+Rather than defining a file's path like this:
+
+```{r, eval = FALSE}
+absolute_path <- "C:/Users/User/Desktop/LOCATION_OF_R_PROJECT/data/plants.csv"
+```
+
+R Projects allow for this:
+
+```{r, eval = FALSE}
+relative_path <- "data/plants.csv"
+```
+
+Both of these paths point to the same place, but your .Rproj tells R to start by looking in your working directory `"C:/Users/User/Desktop/YOUR_R_PROJECT/"`, so you don't need to reference this path when you interact with files within your .Rproj. This make sharing your work with other significantly easier, because their computer likely has a different folder structure than yours. If James shares his work with Jane, but uses absolute paths: `"C:/Windows/Users/James/Desktop/R Stuff/YOUR_R_PROJECT/data"` , but Jane's computer is setup such that `"C:/School/Jane/R Stuff/YOUR_R_PROJECT"` when Jane opens up Jame's R project on her computer, R will not be able to find the files specified in the script!\
+
+It is usually best to avoid using absolute paths in your R scripts, and you will not encounter scenarios that require them in this class. **Please note that when you submit your .Rproj file we expect that your scripts use ONLY relative paths.**
+
+### Good Style and Formatting in your R Scripts
+
+Just as it is important to maintain clear folder structures, it is equally important to maintain clear and consistent formatting within your scripts. This includes using meaningful variable names, adding comments that explain your code, and organizing your code into logical sections.
+
+Rather than doing this:
+
+```{r}
+
+## Messy code
+
+```
+
+We should do this:
+
+```{r}
+## Clean and well-formatted code
+
+```
+
+A writer's job is to make their story as clear and easy to follow as possible. Similarly, YOUR job as a scientist is to make your writing AND code easy to follow. While there is no singly correct way to format your code.
+
+We would highly recommend adopting a consistent style for formatting your code. While this is not a strict requirement for the course, attempts at maintaining good style will be expected and appreciated. A submission with 50 lines of code that is absent of attempts to maintain good style will **Not** recieve full marks...
+
+Luckily there are many resources available to help you maintain good coding style, such as the [Tidyverse Style Guide](https://style.tidyverse.org/).
+
+Even more convenient, is the [styler package](https://styler.r-lib.org/), which will automatically format your R code according to the Tidyverse Style Guide **Within R Studio**. This can save you time but also ensure that your code remains consistently formatted throughout your project.
+
+We will not discuss these topics further here, but we encourage you to integrate good practices into your scripts!
+
+<br>
+
+## 2. Tidying Ecological Data
+
 ------------------------------------------------------------------------
-<br>
 
-# Overview
-In this lab we will learn to establish our own R Projects, import, clean and visualize data using R. These are the foundations of any data analysis workflow using R and RStudio. It is expected that after this lab, they will be able to maintain and share their R Projects as organized and reproducible units. 
+### Overview
 
-<br>
+Now that we have reviewed how to maintain tidy R projects, and produce tidy scripts, we can move on to finally applying R to ecological research!
+
+Field work is messy, and the data we can sometimes reflect that. While we are often told to keep our field datasets tidy and clean, we *sometimes* forget. Futhermore, we seldom do fieldwork in isolation, so inconsistencies introduced by different observers can lead to problems in our datasets that prevent us from using them in our results. Othertimes, we may decide later, that the structure of our datasets need to be modified to accommodate a particular statistical analysis. Either way, learning to manipulate the data you collect with reproducible tidying workflows (ie. NOT Excel...) is a key skill of studying ecology.
+
+### Setup
+
+Recall in Part 1 of this lab, that we created several folders, one of which we called data. On canvas there is a folder "BLANK" (Available Here) which contains two .csv files. Please take these files and add them to the `/data` folder in your .Rproject. \
+\
+It should look like this in the Files Pane of RStudio:
+
+### Script Headers
+
+Now, we'll create a new script. Click the white page with a + icon in the top left corner:
+
+IMAGE\
+\
+And then `R Script`. This will create a new script that opens in the Editor Pane. \
+\
+Before we begin working, it is good practice to first name and save your script. In this case, lets call it `"lab-2-class.r"` and save it to our `/scripts`. For every script we create we also need to add important contextual information. There are many correct ways to do this, but it should be separate from the main body of code, and contain the authors, date of most recent edits, and purpose, in our case we will also add the course and lab section information. \
+\
+Here is an example; feel free to use it for your own scripts.
+
+```{r}
+# ----------------------------------------------------------------------
+# Plant Ecology (BIOL406) - 2026                  
+# Lab 2: Exploring, Cleaning and Visualizing Data      
+# Jacob Aragones - Tuesday Lab 
+# ----------------------------------------------------------------------
+```
+
+### The Tidyverse
+
+Now that our script is set up lets load the package we will need to tidy our data. If you need a refresher on R packages refer here: INSERT. In our case the `tidyverse` package is best suited for the goals of this script (Can you guess what it does?...). \
+\
+The `tidyverse` is a "meta-package" (hence the "verse") of R packages that contain functions for manipulating tabular data that are useful for most analyses. I use it so frequently that I sometimes copy/paste it in with my header. The `tidyverse` package itself is comprised of many separate packages that are compatible when simultaneously loaded into R (Not always guaranteed!). \
+\
+Generally, Loading packages should happen at the very top of your script, right underneath your header.
+
+Lets load `tidyverse` now:
+
+```{r}
+# Libraries ----------------------------------------------------
+
+library("tidyverse") 
+
+# Note you will need to run this EVERY time you want to use these functions even in the same script
+
+# If this doesn't work or if you get: Error in library("tidyverse") : there is no package called ‘tidyverse’
+
+# Run install.packages() first
+
+install.packages("tidyverse")
+```
+
+### Importing Data 
+
+Our R environment now contains the packages needed to continue with our analysis. Lets read our .csv files from earlier into our R environment.
+
+```{r}
+# Data ---------------------------------------------
+
+bad_csv <- read_csv("data/good.csv") # James
+
+good_csv <- read_csv("data/bad.csv") # Jane
+
+```
+
+Within R we have several options to for initially inspecting these data frames, with functions such as `str()` . Lets try `str()` first:
+
+```{r}
+## Checking structure of dataframes
+
+str(bad_csv)
+
+str(good_csv)
+
+```
+
+Alternatively, we can use the Environment pane within RStudio, located in the top Right corner.
+
+Although we can see several important characteristics in the pane itself, we can also inspect other attributes by opening the object itself. \
+\
+In addition to inspecting the data table itself, RStudio will also summarize simple characteristics of each column. While this is useful for quickly checking that your dataframe is formatted as expected, it in no way constitutes a conclusive analysis. Answers that reference these values will not be accepted.
+
+If we quickly inspect each dataframe, we can see that despite using the same methods, each observer entered their data differently. Before we can start testing hypotheses with this data, we must first tidy it up!
+
+### Manipulating Data
+
+This means that before we can begin summarizing our data, we first need to clean each and reformat each dataset. Luckily, within R, there are many ways to do this. Within the `tidyverse` there are hundreds of functions to choose from that can help you with these issues, which I encourage you to explore on your own time. In this lab, we will focus on the following:
+
+- `pivot_longer()`
+
+- `pivot_wider()`
+
+- `full_join()`
+
+- `rename()`
+
+- `mutate()`
+
+- `select()`
+
+- `group_by()`
+
+- `count()`
+
+- `summarise()`
+
+- `filter()`
+
+- `%>%`
+
+If you need to look up references for these functions, please refer to the `help()` function, or the help pane in R Studio.
+
 ------------------------------------------------------------------------
 
-<br>
+### `select()`
 
-# In-class Activities
+To begin tidying this dataset, we must first decide which columns are need to be retained. Not all of the data recorded in our data frames are necessary for our downstream analyses.
 
+Lets remove the unnecessary columns in BAD_CSV so closer match those in GOOD_CSV. This can be done with two methods.
 
-<br>
+```{r}
+# Method 1
+bad_csv <- select(bad_csv, COL_1, COL_2, COL_3)
+
+# Method 2 
+bad_csv <- select(bad_csv, !COL_4, !COL_5, !COL_6)
+```
 
 ------------------------------------------------------------------------
 
-<br>
+### `rename()`
+
+Now that we've removed the extra columns, lets clean up the column names. Now that we have the right columns, lets make sure there names match before we join them. While it is possible to merge dataframes without directly matching names, this is usually poor practice and can result in unintentional scrambling of your data.
+
+```{r}
+bad_csv <- rename(
+                bad_csv, 
+                COL1 == col_1,
+                COL2 = col_2
+                )   
+
+```
+
+------------------------------------------------------------------------
+
+### `summary()`
+
+Now that our names are mostly matching, lets check each dataset for errors. For this we can use `table()`
+
+```{r}
+# Quick check
+summary(good_csv)
+
+summary(bad_csv)
+```
+
+It seems many of our columns are riddled with NAs and illogical values. We should remove them.
+
+------------------------------------------------------------------------
+
+### `filter()`
+
+`filter()` is an incredibly useful function, and is by far and away the one we use the most from the tidyverse. Lets get rid of those pesky irregular values using it.
+
+```{r}
+bad_csv <- filter(bad_csv,
+                 argument)
+
+table(bad_csv) 
+```
+
+Awesome! Looks like we were able to remove those NAs.
+
+------------------------------------------------------------------------
+
+### `%>% (Pipes)`
+
+Until now, we have been executing each of our cleaning steps as standalone operations. While this might be appropriate for shorter tidying operations, this approach will clutter your environment with unnecessary intermediate objects quickly. This creates a lot of unnecessary work.
+
+For example, if we take all of our previous cleaning steps, and merge them into one script we would get this:
+
+```{r}
+# Method 1
+bad_csv <- select(bad_csv, COL_1, COL_2, COL_3)
+
+# Method 2 
+bad_csv <- select(bad_csv, !COL_4, !COL_5, !COL_6)
+
+# Rename Columns
+bad_csv <- rename(
+                bad_csv, 
+                COL1 == col_1,
+                COL2 = col_2
+                )   
+
+bad_csv <- filter(bad_csv,
+                 argument)
+
+table(bad_csv) 
+
+```
+
+Whereas with a `%>%` we can chain functions together. `%>%` take the output of a function and pass it as the first argument to the following function. Rather than writing a function as `function(data, arguments)` pipes let you write it as `data %>% function(arguments)`. All of the `tidyverse` functions take dataframes as the first argument, although `%>%`'s work with other packages as well.
+
+Lets rewrite the previous chunk with `%>%`'s instead:
+
+```{r}
+# Method 1
+bad_csv <- bad_csv %>% 
+    select(bad_csv, COL_1, COL_2, COL_3) %>%
+    rename(COL1 == col_1,COL2 = col_2) %>%
+    filter(bad_csv, argument)
+
+```
+
+Much shorter!
+
+------------------------------------------------------------------------
+
+### `mutate()`
+
+Now that `bad_csv` is cleaned up, lets see what we are still missing from `good_csv`.
+
+```{r}
+summary(good_csv)
+
+summary(bad_csv)
+```
+
+Looks like we still have some work to do. `good_csv` has the column `mutated_COL_EX` which doesn't appear in the `bad_csv`. We should check the `READ_ME.txt` that came with the files when we downloaded them to see how it was calculated. It also seems that the column `CHR_COL` is a character data type in `bad_csv` but a factor data type in `good_csv`. This is an important distinction in R, learn why visit here:
+
+Consulting the read_me, `mutated_COL_EX` seemed to be generated by adding columns `COL_1`and `COL_2` lets use `mutate()` to create that column in `bad_csv`. Lets add it as a new step in our pipe.
+
+```{r}
+bad_csv <- bad_csv %>% 
+    select(bad_csv, COL_1, COL_2, COL_3) %>%
+    rename(COL1 == col_1,COL2 = col_2) %>%
+    filter(bad_csv, argument) %>%
+    mutate(mutated_COL_EX = (COL1 + COL2)))
+```
+
+We can also change characteristics of columns that already exist in our dataframe:
+
+```{r}
+bad_csv <- bad_csv %>% 
+    select(bad_csv, COL_1, COL_2, COL_3) %>%
+    rename(COL1 == col_1,COL2 = col_2) %>%
+    filter(bad_csv, argument) %>%
+    mutate(mutated_COL_EX = (COL1 + COL2))) %>%
+    mutate(CHR_COL = as.factor(CHR_COL))
+```
+
+------------------------------------------------------------------------
+
+### `full_join()`
+
+Now that the structure and naming of our datasets, lets join them.
+
+------------------------------------------------------------------------
+
+## Wide vs. Long Data
+
+------------------------------------------------------------------------
+
+### `pivot_longer()`
+
+```{r}
+
+```
+
+------------------------------------------------------------------------
+
+### `pivot_wider()`
+
+```{r}
+
+```
 
 # Post-class Activities
 
 *Complete the post-lab assignment on Canvas.*
 
-- Submit a .csv file (If you are unclear on this refer here: ) containing your collected data in the post-lab assignment on Canvas.
-- Submit three questions related to your observations during the field lab exercise.
+- **Submit Lab 2 Post-Class Activities**
+- **Mini-Capstone Step 1**
+
+Also recall that as part of Lab 2, we asked you to submit a .csv of the data your group collected in the field.
